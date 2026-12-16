@@ -1,0 +1,4 @@
+scripts/*.png
+node_modules/
+.playwright/
+test-results/

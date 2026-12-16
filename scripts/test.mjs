@@ -1,0 +1,87 @@
+// Run with Node and Playwright installed, with the local preview running.
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL || undefined})
+const root='http://127.0.0.1:4197/'
+const routes=['index','origins','permissions','aura','projects','ownership','foundation','sources'].map(s=>s+'.html')
+const errors=[]
+try {
+ const page=await browser.newPage({reducedMotion:'reduce'})
+ page.setDefaultTimeout(3500)
+ page.on('pageerror', e=>errors.push(e.message))
+ page.on('response', r=>{if(!r.ok()) errors.push(r.url())})
+ const ids=new Map(),links=[]
+ for(const prefix of [root,root+'alpha-infinity/']){
+  for(const route of routes){
+   const response=await page.goto(prefix+route)
+   assert.equal(response.status(),200)
+   assert.equal(await page.locator('h1').count(),1)
+   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto')
+   const fragments=await page.locator('[id]').evaluateAll(list=>list.map(el=>el.id))
+   assert.equal(new Set(fragments).size,fragments.length)
+   ids.set(page.url(),fragments)
+   links.push(...await page.locator('a').evaluateAll(list=>list.map(el=>el.href)))
+   for(const width of [320,390,768,820,1024,1280,1440]){
+    await page.setViewportSize({width,height:850})
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+    if(overflow>0) errors.push({route,width,overflow})
+   }
+  }
+ }
+ for (const href of links.filter(a=>a.startsWith(root))) {
+  const [path,hash]=href.split('#')
+  assert(ids.has(path) && (!hash||ids.get(path).includes(hash)),href)
+ }
+ console.log(ids.size,'direct routes, 7 widths,',links.length,'link instances and reduced motion checked')
+ await page.goto(root)
+ await page.locator('.menu summary').focus()
+ await page.keyboard.press('Enter')
+ assert.equal(await page.locator('.menu a:visible').count(),8)
+ await page.keyboard.press('Escape')
+ assert(await page.locator('.menu summary:focus').count())
+ for(const panel of await page.locator('#name summary').all()) await panel.click()
+ await page.goto(root+'permissions.html')
+ assert.equal(await page.locator('.slips blockquote').count(),8)
+ await page.locator('#slip-8 summary').first().press('Enter')
+ await page.locator('#slip-8 .reading summary').press('Space')
+ assert(await page.locator('#slip-8 .reading p').isVisible())
+ await page.fill('textarea','A local thought')
+ await page.click('#clear')
+ assert.equal(await page.inputValue('textarea'),'')
+ assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0)
+ await page.goto(root+'aura.html')
+ for(const option of await page.locator('.choices summary').all()){
+  await option.press('Enter')
+  assert.equal(await page.locator('.choices details[open]').count(),1)
+ }
+ for(const width of [390,1366]){
+  await page.setViewportSize({width,height:820})
+  await page.goto(root+'alpha-infinity/projects.html#queens')
+  assert(await page.locator('#queens').isVisible())
+  for(const btn of await page.locator('.branch button').all()){
+   await btn.press('Space')
+   const target=await btn.getAttribute('aria-controls')
+   assert(await page.locator('#'+target).isVisible())
+   assert.equal(await page.locator('#connections section:visible').count(),1)
+  }
+  await page.locator('[data-view=list]').press('Enter')
+  assert.equal(await page.locator('#connections section:visible').count(),9)
+  await page.locator('[data-view=map]').press('Enter')
+  assert.equal(await page.locator('#connections section:visible').count(),1)
+ }
+ await page.goto(root+'ownership.html')
+ assert.equal(await page.locator('.folds summary').count(),6)
+ for(const el of await page.locator('.folds details:not(:first-child) summary').all())await el.press('Enter')
+ assert.equal(await page.locator('.folds details[open]').count(),6)
+ await page.goto(root+'alpha-infinity/#contracts')
+ await page.waitForURL(root+'alpha-infinity/ownership.html')
+ const plain=await browser.newPage({javaScriptEnabled:false})
+ for (const route of routes) {
+  await plain.goto(root+route)
+  assert(await plain.locator('h1').isVisible())
+  if(route==='projects.html')assert.equal(await plain.locator('#connections section:visible').count(),9)
+ }
+ console.log('Keyboard, menu, permissions, private reflection, Aura choices, map, list, licence, old fragment and static fallback checked')
+ assert.deepEqual(errors,[])
+} finally {await browser.close()}

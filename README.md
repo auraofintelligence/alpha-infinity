@@ -1,65 +1,34 @@
 # Alpha Infinity Foundation
 
-<!-- github-organisation:start -->
+An eight-chapter public introduction to Luke Nathan Hayes’s proposal for Joyful Responsible Abundance. The journey starts with a person and the choices people make together. The proposed Foundation could look after specific shared responsibilities by agreement. Its legal form, mandate, membership, appointments and rights remain open.
 
-## Project links and history
+Intended domain [alphainfinityfoundation.com](https://alphainfinityfoundation.com/) · [GitHub Pages](https://auraofintelligence.github.io/alpha-infinity/) · [Public reading and credits](sources.html)
 
-- First substantive build: 8 September 2025.
-- GitHub repository: [alpha-infinity](https://github.com/auraofintelligence/alpha-infinity).
-- Public site: [visit the public site](https://auraofintelligence.github.io/alpha-infinity/).
+## What changed
 
-## Related public projects
+The December 2026 edition replaces the September 2025 strategy dashboard. That prototype remains in Git history at `0458b03`. Old links to its six main sections lead to related chapters. Historic structures and targets are not current commitments.
 
-Each link below reflects an evidenced family, lineage or direct connection. This project has 9 relevant public connections.
+## Source map
 
-### Aura core ecosystem and pathway
+| Chapter | Basis |
+| --- | --- |
+| [The vision](index.html) | Big Red Button, the archived acronym and the 2015 drawing |
+| [How it began](origins.html) | Original plan, presentation and historical readings of the name |
+| [Eight permissions](permissions.html) | Luke’s slide 6 with optional new interpretations |
+| [A personal Aura](aura.html) | Slides 10–11 and 18–19, later work on self-direction |
+| [People and projects](projects.html) | Personal, local and global relationships with sources on each entry |
+| [Who owns what?](ownership.html) | An illustrative negotiation and the changes discussed in chapter 20 of Luke’s account |
+| [The Foundation](foundation.html) | Negotiated authority and questions for future participants |
+| [Sources and history](sources.html) | Public references, historical models and artwork credits |
 
-- [10_entities](https://github.com/auraofintelligence/10_entities) - [public page](https://auraofintelligence.github.io/10_entities/) - explicit cross-reference, shared named build family.
-- [20-components](https://github.com/auraofintelligence/20-components) - [public page](https://auraofintelligence.github.io/20-components/) - shared named build family.
-- [aura-and-luke](https://github.com/auraofintelligence/aura-and-luke) - [public page](https://auraofintelligence.github.io/aura-and-luke/) - shared named build family.
-- [aura-ecosystem](https://github.com/auraofintelligence/aura-ecosystem) - [public page](https://auraofintelligence.github.io/aura-ecosystem/) - explicit cross-reference, shared named build family.
-- [aura-genesis](https://github.com/auraofintelligence/aura-genesis) - [public page](https://auraofintelligence.github.io/aura-genesis/) - shared named build family.
-- [aura-geode](https://github.com/auraofintelligence/aura-geode) - [public page](https://auraofintelligence.github.io/aura-geode/) - shared named build family.
-- [aura-of-intelligence-pathways](https://github.com/auraofintelligence/aura-of-intelligence-pathways) - [public page](https://auraofintelligence.github.io/aura-of-intelligence-pathways/) - shared named build family.
-- [auraofintelligence.github.io](https://github.com/auraofintelligence/auraofintelligence.github.io) - [public page](https://auraofintelligence.github.io/) - shared named build family.
-- [fractal-aura](https://github.com/auraofintelligence/fractal-aura) - [public page](https://auraofintelligence.github.io/fractal-aura/) - shared named build family.
+The globe, sprout, people and lighthouse are new AI-generated artwork. The original files and private reference material are outside this publication. The 500 Queens project is independent. This site has no connection to member systems, databases or accounts. The reflection box uses no backend or browser storage.
 
-<!-- github-organisation:end -->
+## Develop and verify
 
-An interactive strategy model for the proposed Alpha Infinity Foundation and its place in the wider Aura ecosystem. It turns organisational, funding, contract and rollout ideas into a navigable browser dashboard.
+Use Node.js 20 or newer. Edit the chapter fragments in `scripts/` and the shared page template in `scripts/build.mjs`. Run `node scripts/build.mjs` and commit the resulting root HTML pages together with changes to their sources. The deployed site serves static files directly from the repository root. No build service, third-party scripts, remote fonts or paid service is required.
 
-## Public page
-
-[Explore the live strategy model](https://auraofintelligence.github.io/alpha-infinity/).
-
-## What it covers
-
-- an initial budget scenario;
-- a proposed corporate and legal structure;
-- AI services and community-and-culture program views;
-- a phased Queens Venture Capital rollout;
-- an interactive contract matrix; and
-- roadmap and multi-capital KPI illustrations.
-
-Open `index.html` in a browser to explore it locally. The page has no build step, but it loads Tailwind CSS, Chart.js and fonts from external services.
-
-## Status and boundaries
-
-This is a planning prototype. It does not establish that the foundation, funds, entities, contracts or programs described have been incorporated, authorised, financed or launched. Budgets, structures, timelines and KPIs are working assumptions for review, not legal, financial, tax or investment advice.
-
-Any community, cultural or governance role must be confirmed with the people and organisations who hold that authority.
-
-## Project files
-
-- `index.html` contains the dashboard, scenario data, charts and interactions.
-- `assets/` contains the site icon.
-- `LICENSE` contains the project terms.
-
-## Related pages
-
-- [10 Entities](https://auraofintelligence.github.io/10_entities/) — the wider two-pillar entity model that includes Alpha Infinity.
-- [Aura of Intelligence Ecosystem](https://auraofintelligence.github.io/aura-ecosystem/) — the broader project and venture index.
+Run `node scripts/serve.mjs` to preview at [the root](http://127.0.0.1:4197/) or [the project path](http://127.0.0.1:4197/alpha-infinity/). Open a second terminal and run `node scripts/test.mjs` with Playwright and Chromium available. Set `BROWSER_CHANNEL=msedge` to use an installed Edge instead. Tests use local URLs only.
 
 ## Licence
 
-This is public source, not open source. See [LICENSE](LICENSE) for the permitted non-commercial uses and reserved commercial rights.
+Copyright Luke Nathan Hayes / Strange But True / Aura of Intelligence. See the [Strange But True Public Source Licence](LICENSE) for permitted uses, attribution and reserved rights.
