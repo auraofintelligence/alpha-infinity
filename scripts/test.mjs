@@ -13,9 +13,19 @@ try {
  page.on('response', r=>{if(!r.ok()) errors.push(r.url())})
  const ids=new Map(),links=[]
  for(const prefix of [root,root+'alpha-infinity/']){
+  const checkedIcons=new Set()
   for(const route of routes){
    const response=await page.goto(prefix+route)
    assert.equal(response.status(),200)
+   const icons=await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll(items=>items.map(item=>item.href))
+   assert(icons.some(url=>new URL(url).pathname.endsWith('/favicon.svg')))
+   for(const url of icons){
+    if(checkedIcons.has(url)) continue
+    const icon=await page.request.get(url)
+    assert.equal(icon.status(),200,url)
+    assert.match(icon.headers()['content-type'],/^image\//,url)
+    checkedIcons.add(url)
+   }
    assert.equal(await page.locator('h1').count(),1)
    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto')
    const fragments=await page.locator('[id]').evaluateAll(list=>list.map(el=>el.id))

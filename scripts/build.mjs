@@ -26,7 +26,11 @@ for (const [i,[slug,title,description,art]] of pages.entries()){
 <title>${i?title+' · ':''}Alpha Infinity Foundation</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#fcfbf6">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=green-gold" sizes="16x16 32x32 48x48 64x64 256x256">
+<link rel="icon" href="assets/favicon-raster-32.png?v=green-gold" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-raster-192.png?v=green-gold" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/favicon.svg?v=green-gold" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-raster-180.png?v=green-gold" sizes="180x180">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/site.js"></script>
 </head>
