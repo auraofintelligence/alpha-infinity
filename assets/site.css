@@ -218,3 +218,7 @@ footer a+a{margin-left:24px}
  .eyebrow:before{width:22px}
  .hero .lead{font-size:17px}
 }
+.variants{list-style:none;padding:0;color:var(--blue);font:23px/1.3 var(--serif)}
+.variants li{border-left:2px solid var(--gold);padding-left:16px;margin-bottom:18px}
+.variants small{display:block;font:15px/1.6 'Segoe UI',Arial,sans-serif;color:var(--text)}
+.quote strong{color:var(--blue)}

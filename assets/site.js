@@ -88,3 +88,11 @@ if (location.hash.startsWith('#slip-')) {
   const slip = document.getElementById(location.hash.slice(1))
   if (slip) slip.open = true
 }
+function showName() {
+  if (location.hash === '#foundation-name') {
+    const word = document.getElementById('foundation-name')
+    if (word) word.open = true
+  }
+}
+showName()
+window.addEventListener('hashchange',showName)
