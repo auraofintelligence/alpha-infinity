@@ -15,6 +15,15 @@ const arrow = '<svg class="arrow" aria-hidden="true" width="22" height="22" view
 const emblem = 'assets/favicon.svg?v=green-gold'
 const logo = `<a class="brand" href="index.html"><img src="${emblem}" width="72" height="72" alt=""><span>Alpha Infinity<span>Foundation</span></span></a>`
 const num=i=>String(i+1).padStart(2,'0')
+// Set the destination in the static HTML so links work without client-side scripts.
+function openExternalLinks(html) {
+ const site = new URL('https://alphainfinityfoundation.com/')
+ return html.replace(/<a\s+href="([^"]+)"/gi, (tag, href) => {
+  const url = new URL(href, site)
+  if (!['https:', 'http:'].includes(url.protocol) || [site.hostname, 'www.'+site.hostname].includes(url.hostname)) return tag
+  return tag+' target="_blank" rel="noopener" title="Opens in a new tab"'
+ })
+}
 for (const [i,[slug,title,description,art]] of pages.entries()){
  const link=(n,label=pages[n][1])=>`<a href="${pages[n][0]}.html" ${i===n?'aria-current="page"':''}>${label}</a>`
  const chapter=(n,prev=false)=>`<a href="${pages[n][0]}.html">${prev?arrow:''}<span><small>${prev?'Previous':'Next'} chapter</small>${pages[n][1]}</span>${prev?'':arrow}</a>`
@@ -47,5 +56,5 @@ ${i?`<div class="wrap intro"><div><div class="eyebrow">Chapter ${num(i)} of 08</
 </main>
 <footer><div class="wrap">${logo}<div><strong>A proposal by Luke Nathan Hayes</strong><br>Minjerribah, Queensland, Australia</div><div>${link(7)}<a href="https://github.com/auraofintelligence/alpha-infinity">GitHub</a></div></div></footer>
 </body></html>`
- writeFileSync(slug+'.html',html+'\n')
+ writeFileSync(slug+'.html',openExternalLinks(html)+'\n')
 }

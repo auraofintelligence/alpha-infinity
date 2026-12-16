@@ -37,7 +37,15 @@ try {
    const fragments=await page.locator('[id]').evaluateAll(list=>list.map(el=>el.id))
    assert.equal(new Set(fragments).size,fragments.length)
    ids.set(page.url(),fragments)
-   links.push(...await page.locator('a').evaluateAll(list=>list.map(el=>el.href)))
+   const destinations=await page.locator('a').evaluateAll(list=>list.map(el=>({
+    href:el.href,target:el.target,isolated:el.relList.contains('noopener')
+   })))
+   for (const {href,target,isolated} of destinations){
+    const external=/^https?:/.test(href) && !href.startsWith(root)
+    assert.equal(target,external?'_blank':'',href)
+    if(external) assert(isolated,href)
+    links.push(href)
+   }
    for(const width of [320,390,768,820,1024,1280,1440]){
     await page.setViewportSize({width,height:850})
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
