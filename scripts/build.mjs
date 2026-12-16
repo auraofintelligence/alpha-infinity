@@ -12,7 +12,8 @@ const pages = [
  ['sources','Sources & history','Trace the ideas through public projects, earlier proposals and the original work behind this account.','foundation']
 ]
 const arrow = '<svg class="arrow" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
-const logo = '<a class="brand" href="index.html"><img src="assets/mark.svg" width="73" height="48" alt=""><span>Alpha Infinity<span>Foundation</span></span></a>'
+const emblem = 'assets/favicon.svg?v=green-gold'
+const logo = `<a class="brand" href="index.html"><img src="${emblem}" width="72" height="72" alt=""><span>Alpha Infinity<span>Foundation</span></span></a>`
 const num=i=>String(i+1).padStart(2,'0')
 for (const [i,[slug,title,description,art]] of pages.entries()){
  const link=(n,label=pages[n][1])=>`<a href="${pages[n][0]}.html" ${i===n?'aria-current="page"':''}>${label}</a>`
@@ -29,9 +30,9 @@ for (const [i,[slug,title,description,art]] of pages.entries()){
 <link rel="icon" href="favicon.ico?v=green-gold" sizes="16x16 32x32 48x48 64x64 256x256">
 <link rel="icon" href="assets/favicon-raster-32.png?v=green-gold" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-raster-192.png?v=green-gold" type="image/png" sizes="192x192">
-<link rel="icon" href="assets/favicon.svg?v=green-gold" type="image/svg+xml" sizes="any">
+<link rel="icon" href="${emblem}" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-raster-180.png?v=green-gold" sizes="180x180">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=green-gold">
 <script defer src="assets/site.js"></script>
 </head>
 <body>

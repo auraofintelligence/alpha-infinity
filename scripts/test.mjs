@@ -18,7 +18,13 @@ try {
    const response=await page.goto(prefix+route)
    assert.equal(response.status(),200)
    const icons=await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll(items=>items.map(item=>item.href))
-   assert(icons.some(url=>new URL(url).pathname.endsWith('/favicon.svg')))
+   const emblem=icons.find(url=>new URL(url).pathname.endsWith('/favicon.svg'))
+   assert(emblem)
+   for(const selector of ['header .brand img','footer .brand img']){
+    const logo=page.locator(selector)
+    assert.equal(await logo.evaluate(img=>img.currentSrc),emblem)
+    assert(await logo.evaluate(img=>img.naturalWidth>0 && img.width===img.height))
+   }
    for(const url of icons){
     if(checkedIcons.has(url)) continue
     const icon=await page.request.get(url)
