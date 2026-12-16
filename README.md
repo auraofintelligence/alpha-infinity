@@ -21,7 +21,7 @@ The December 2026 edition replaces the September 2025 strategy dashboard. That p
 | [The Foundation](foundation.html) | Negotiated authority and questions for future participants |
 | [Sources and history](sources.html) | Public references, historical models and artwork credits |
 
-The globe, sprout, people and lighthouse are new AI-generated artwork. The original files and private reference material are outside this publication. The 500 Queens project is independent. This site has no connection to member systems, databases or accounts. The reflection box uses no backend or browser storage.
+The site includes full-colour AI scenes, a nine-part sprite sheet, an interpretation of the original globe and two Creative Commons photographs. See [image credits and licences](sources.html#credits). The photographs retain their respective licences. The original files and private reference material are outside this publication. The 500 Queens project is independent. This site has no connection to member systems, databases or accounts. The reflection box and interactive examples use no backend or browser storage. The eclipse explorer uses selected segments of the NASA centre lines, with the logo as a separate artistic interpretation. Eclipse Predictions by Fred Espenak, NASA’s GSFC. Coastline by Natural Earth.
 
 ## Develop and verify
 
